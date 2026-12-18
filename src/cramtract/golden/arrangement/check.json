@@ -1,0 +1,28 @@
+{
+  "bodies": [
+    {
+      "body": "body",
+      "original": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "support": {
+        "area": {
+          "minX": 0.5,
+          "maxX": 0.5,
+          "minY": 0.5,
+          "maxY": 0.5
+        },
+        "top": 0.5
+      },
+      "obstacles": [
+        "obstacles"
+      ]
+    }
+  ]
+}

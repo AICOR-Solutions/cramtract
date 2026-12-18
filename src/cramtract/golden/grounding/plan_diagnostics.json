@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "diagnostics": [
+    {
+      "code": "plan.refused",
+      "severity": "error",
+      "message": "message",
+      "stepIndex": 1,
+      "step": "step",
+      "detail": "detail"
+    }
+  ]
+}

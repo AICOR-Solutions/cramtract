@@ -1,0 +1,34 @@
+{
+  "objects": [
+    {
+      "id": "identifier",
+      "model": "model",
+      "pose": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "color": "color",
+      "lastSeen": "last_seen"
+    }
+  ],
+  "grounding": "perceived",
+  "unrecognized": 1,
+  "images": [
+    {
+      "title": "title",
+      "source": "source",
+      "url": "url"
+    }
+  ],
+  "seen": [
+    "seen"
+  ],
+  "inView": [
+    "in_view"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "databases": [
+    {
+      "database": "postgresql://cram:***@db.example/runs",
+      "runs": [
+        {
+          "database": "postgresql://cram:***@db.example/runs",
+          "identifier": "12",
+          "task": "open the oven, run 12",
+          "robot": "pr2",
+          "environment": "kitchen",
+          "scene": "open_the_oven-12"
+        },
+        {
+          "database": "postgresql://cram:***@db.example/runs",
+          "identifier": "13",
+          "task": "runs, run 13",
+          "scene": "runs-13"
+        }
+      ]
+    },
+    {
+      "database": "sqlite:////gone.sqlite",
+      "runs": [],
+      "problem": "no such file"
+    }
+  ]
+}

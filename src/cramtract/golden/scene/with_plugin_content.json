@@ -1,0 +1,27 @@
+{
+  "name": "plugin",
+  "formatVersion": "0.0",
+  "models": [],
+  "objects": [],
+  "segments": [],
+  "planTrees": [],
+  "actions": [],
+  "detectedEvents": [],
+  "missingAssets": [],
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "follow": true
+  },
+  "laboratory": {
+    "rack": "A"
+  }
+}

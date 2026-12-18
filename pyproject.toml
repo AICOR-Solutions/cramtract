@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cramtract"
+version = "1.0.0"
+description = "The contract between CRAM and cramera: every document, enum and file format that crosses between them, fully tested."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+authors = [{ name = "Vanessa Hassouna" }]
+dependencies = ["typing_extensions>=4.8"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Source = "https://github.com/AICOR-Solutions/cramtract"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cramtract = ["golden/*/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+
+[tool.black]
+target-version = ["py311"]

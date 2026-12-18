@@ -1,0 +1,19 @@
+{
+  "target_plan_node": {
+    "id": "plan_node_2",
+    "kind": "ActionNode",
+    "label": "PickUpAction"
+  },
+  "giskard_node": {
+    "type": "HeightMonitor",
+    "params": {
+      "root_link": "map",
+      "tip_link": "milk",
+      "lower_limit": 0.7,
+      "upper_limit": 2.0
+    }
+  },
+  "text": "keep the milk above the table",
+  "apply": "next_activation",
+  "op": "attach_monitor"
+}

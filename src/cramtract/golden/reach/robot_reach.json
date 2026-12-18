@@ -1,0 +1,24 @@
+{
+  "robot": "robot",
+  "arms": [
+    {
+      "arm": "arm",
+      "shoulder": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.5
+    }
+  ],
+  "table": {
+    "area": {
+      "minX": 0.5,
+      "maxX": 0.5,
+      "minY": 0.5,
+      "maxY": 0.5
+    },
+    "height": 0.5
+  },
+  "floorHeight": 0.5
+}

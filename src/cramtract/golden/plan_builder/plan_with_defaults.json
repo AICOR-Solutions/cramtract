@@ -1,0 +1,46 @@
+{
+  "name": "empty_floor",
+  "formatVersion": "1.4",
+  "task": "",
+  "robots": [
+    {
+      "id": "robot_1",
+      "model": "pr2",
+      "label": "PR2 1",
+      "pose": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jointPositions": {},
+      "heldObjects": {},
+      "steps": [
+        {
+          "id": "step_1",
+          "action": "set_gripper",
+          "values": {},
+          "constraints": []
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "cup",
+      "model": "jeroen_cup.stl",
+      "pose": [
+        1.0,
+        0.0,
+        0.8,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

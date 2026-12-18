@@ -1,0 +1,5 @@
+{
+  "joint": "pr2/torso_lift_joint",
+  "position": 0.3,
+  "final": false
+}

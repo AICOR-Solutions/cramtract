@@ -1,0 +1,16 @@
+{
+  "robot": "tracy",
+  "label": "Tracy",
+  "environment": "tracy_lab",
+  "skills": [],
+  "templates": [],
+  "executors": {},
+  "zones": [],
+  "graspClosingAxis": "x",
+  "perception": {
+    "answerTimeout": 30.0,
+    "runtimeCheck": "strict"
+  },
+  "movableBodies": [],
+  "formatVersion": "1.0"
+}

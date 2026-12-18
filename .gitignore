@@ -4,3 +4,12 @@ __pycache__/
 .venv/
 build/
 dist/
+.venv-win/
+venv/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/

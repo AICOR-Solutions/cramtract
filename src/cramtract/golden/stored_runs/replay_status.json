@@ -1,0 +1,9 @@
+{
+  "database": "database",
+  "run": "run",
+  "scene": "scene",
+  "state": "waiting",
+  "done": 1,
+  "total": 1,
+  "problem": "problem"
+}

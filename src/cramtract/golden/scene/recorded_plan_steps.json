@@ -1,0 +1,62 @@
+{
+  "name": "recorded_plan_steps",
+  "formatVersion": "1.0",
+  "framesPerSecond": 50.0,
+  "trajectory": "trajectory.json",
+  "models": [],
+  "objects": [],
+  "segments": [],
+  "planTrees": [
+    {
+      "kind": "sequence",
+      "label": "SequentialNode",
+      "status": "SUCCEEDED",
+      "children": [
+        {
+          "kind": "action",
+          "label": "ParkArmsAction",
+          "status": "SUCCEEDED",
+          "children": [],
+          "arm": "BOTH",
+          "id": "plan_node_1",
+          "parent": "plan_node_0",
+          "start": 0,
+          "end": 12,
+          "parameters": {},
+          "constraints": []
+        },
+        {
+          "kind": "action",
+          "label": "NavigateAction",
+          "status": "SUCCEEDED",
+          "children": [],
+          "id": "plan_node_2",
+          "parent": "plan_node_0",
+          "start": 13,
+          "end": 40,
+          "parameters": {},
+          "constraints": []
+        },
+        {
+          "kind": "action",
+          "label": "PlaceAction",
+          "status": "CREATED",
+          "children": [],
+          "target": "cup",
+          "id": "plan_node_3",
+          "parent": "plan_node_0",
+          "parameters": {},
+          "constraints": []
+        }
+      ],
+      "id": "plan_node_0",
+      "start": 0,
+      "end": 40,
+      "parameters": {},
+      "constraints": []
+    }
+  ],
+  "actions": [],
+  "detectedEvents": [],
+  "missingAssets": []
+}

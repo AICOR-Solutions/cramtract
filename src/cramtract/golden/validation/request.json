@@ -1,0 +1,74 @@
+{
+  "plan": {
+    "name": "name",
+    "formatVersion": "1.4",
+    "task": "task",
+    "environment": "environment",
+    "robots": [
+      {
+        "id": "identifier",
+        "model": "model",
+        "label": "label",
+        "pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "jointPositions": {
+          "joint_positions": 0.5
+        },
+        "heldObjects": {
+          "held_objects": "held_objects"
+        },
+        "continuedFrom": "stage",
+        "steps": [
+          {
+            "id": "identifier",
+            "action": "action",
+            "skill": "skill",
+            "values": {
+              "values": "values"
+            },
+            "constraints": [
+              {
+                "text": "text",
+                "monitorType": "VectorsAligned",
+                "monitor": {
+                  "type": "VectorsAligned",
+                  "params": {
+                    "parameters": "parameters"
+                  }
+                },
+                "switch": "switch"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "selectedRobot": "selected_robot",
+    "objects": [
+      {
+        "id": "identifier",
+        "model": "model",
+        "pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "color": "color",
+        "lastSeen": "last_seen"
+      }
+    ],
+    "platformVersion": "platform_version"
+  },
+  "shared": true
+}
