@@ -1,0 +1,92 @@
+# Tests the contract on every supported Python version, checks that the committed schema
+# lock matches the code, compares a pull request's schema with its base's and checks the
+# formatting. See README.md, "Versioning", for what the compatibility check enforces.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install cramtract with its test dependencies
+        run: pip install -e '.[test]'
+
+      - name: Run the tests
+        run: pytest
+
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The compatibility check reads the base branch's schema and version.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install cramtract
+        run: pip install -e .
+
+      - name: Check that the committed schema matches the code
+        run: python -m cramtract.schema --check
+
+      - name: Compare the schema with the base branch's
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          base="origin/$BASE_REF"
+          if ! git cat-file -e "$base:schema/cramtract.schema.json" 2>/dev/null; then
+            echo "::notice::$BASE_REF has no schema/cramtract.schema.json yet; nothing to compare."
+            exit 0
+          fi
+          old_dir="$RUNNER_TEMP/base"
+          mkdir -p "$old_dir"
+          git show "$base:schema/cramtract.schema.json" > "$old_dir/cramtract.schema.json"
+          # Read the base's CONTRACT_VERSION from the base's own sources, not the installed head.
+          git worktree add --detach "$old_dir/checkout" "$base"
+          version_old=$(python -I -c 'import sys; sys.path.insert(0, sys.argv[1]); from cramtract.version import CONTRACT_VERSION; print(CONTRACT_VERSION.to_json())' "$old_dir/checkout/src")
+          version_new=$(python -c 'from cramtract.version import CONTRACT_VERSION; print(CONTRACT_VERSION.to_json())')
+          echo "Base $BASE_REF: CONTRACT_VERSION $version_old; this pull request: $version_new"
+          python -m cramtract.compatibility \
+            "$old_dir/cramtract.schema.json" schema/cramtract.schema.json \
+            --version-old "$version_old" --version-new "$version_new"
+
+  format:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install black (the version cramera uses)
+        run: pip install black==26.3.1
+
+      - name: Check that black changes nothing
+        run: black --check src test

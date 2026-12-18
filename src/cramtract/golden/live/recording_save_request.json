@@ -1,0 +1,14 @@
+{
+  "name": "pick_milk",
+  "destination": "shared",
+  "robot": "PR2",
+  "task": "pick up the milk",
+  "firstFrame": 10,
+  "lastFrame": 90,
+  "addsARun": false,
+  "robotTask": {
+    "robot": "pr2",
+    "task": "pick_milk",
+    "environment": "kitchen"
+  }
+}

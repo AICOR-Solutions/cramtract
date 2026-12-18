@@ -1,0 +1,42 @@
+{
+  "id": "walker_s2_table",
+  "label": "Walker S2 at its table",
+  "robots": [
+    {
+      "id": "example.walker_s2",
+      "pose": [
+        0.0,
+        0.0,
+        0.9025,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "profile": "robots/walker_s2/profile.json",
+      "commissioning": {
+        "safety": {
+          "workspaces": [],
+          "maximumToolVelocity": 0.5
+        }
+      }
+    }
+  ],
+  "environment": {
+    "bundle": "walker_s2_table",
+    "scenes": "environments"
+  },
+  "zones": [
+    {
+      "id": "center",
+      "label": "Center",
+      "area": {
+        "minX": 0.52,
+        "maxX": 0.6,
+        "minY": -0.06,
+        "maxY": 0.06
+      }
+    }
+  ],
+  "formatVersion": "1.0"
+}

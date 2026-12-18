@@ -1,0 +1,64 @@
+{
+  "name": "recorded_robot_plans",
+  "formatVersion": "1.0",
+  "framesPerSecond": 50.0,
+  "trajectory": "trajectory.json",
+  "models": [],
+  "objects": [],
+  "segments": [],
+  "planTrees": [
+    {
+      "kind": "sequence",
+      "label": "SequentialNode",
+      "status": "SUCCEEDED",
+      "children": [
+        {
+          "kind": "action",
+          "label": "NavigateAction",
+          "status": "SUCCEEDED",
+          "children": [],
+          "id": "plan_node_1",
+          "parent": "plan_node_0",
+          "start": 0,
+          "end": 20,
+          "parameters": {},
+          "constraints": []
+        }
+      ],
+      "id": "plan_node_0",
+      "start": 0,
+      "end": 20,
+      "robot": "tiago",
+      "parameters": {},
+      "constraints": []
+    },
+    {
+      "kind": "sequence",
+      "label": "SequentialNode",
+      "status": "SUCCEEDED",
+      "children": [
+        {
+          "kind": "action",
+          "label": "NavigateAction",
+          "status": "SUCCEEDED",
+          "children": [],
+          "id": "plan_2_node_1",
+          "parent": "plan_2_node_0",
+          "start": 21,
+          "end": 35,
+          "parameters": {},
+          "constraints": []
+        }
+      ],
+      "id": "plan_2_node_0",
+      "start": 21,
+      "end": 35,
+      "robot": "stretch",
+      "parameters": {},
+      "constraints": []
+    }
+  ],
+  "actions": [],
+  "detectedEvents": [],
+  "missingAssets": []
+}

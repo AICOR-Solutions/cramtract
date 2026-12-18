@@ -1,0 +1,5 @@
+{
+  "robot": "panda_omron",
+  "task": "TurnOnSinkFaucet",
+  "environment": "robocasa_kitchen"
+}

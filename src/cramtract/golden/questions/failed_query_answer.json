@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "error": "NameError: name 'robt' is not defined",
+  "kind": "rows",
+  "rows": [],
+  "count": 0,
+  "more": false,
+  "highlight": [],
+  "replay": []
+}

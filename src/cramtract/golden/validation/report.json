@@ -1,0 +1,52 @@
+{
+  "steps": [
+    {
+      "step": "step",
+      "verdict": "valid",
+      "reason": "unreachable",
+      "arm": "arm",
+      "detail": "detail",
+      "images": [
+        {
+          "title": "title",
+          "source": "source",
+          "url": "url"
+        }
+      ]
+    }
+  ],
+  "seconds": 0.5,
+  "grounding": {
+    "demo": "demo",
+    "steps": [
+      {
+        "resolved": {
+          "id": "identifier",
+          "action": "action",
+          "skill": "skill",
+          "values": {
+            "values": "values"
+          },
+          "constraints": [
+            {
+              "text": "text",
+              "monitorType": "VectorsAligned",
+              "monitor": {
+                "type": "VectorsAligned",
+                "params": {
+                  "parameters": "parameters"
+                }
+              },
+              "switch": "switch"
+            }
+          ]
+        },
+        "expectedPositions": {
+          "expected_positions": [
+            0.5
+          ]
+        }
+      }
+    ]
+  }
+}
