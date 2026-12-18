@@ -140,8 +140,10 @@ keeps reading newer documents, so the two do not have to upgrade at the same tim
 a document using a new enumeration member or kind waits for the reader to upgrade.
 
 Keys are declared by `...Key` enumerations. Rename a key by changing its member and
-keeping the old key as a legacy key of the field; the compatibility check reports that
-as additive and does not count the old member as removed.
+keeping the old key as a legacy key of the field, so files written before still read.
+The compatibility check reports the rename once, as a breaking change of the field
+(readers of the old version do not know the new name), and does not also count the old
+member as removed.
 
 ## Conformance kit
 
