@@ -201,18 +201,22 @@ def golden_documents() -> Iterator[Tuple[str, Type[JsonDocument], Any]]:
 
 def read_strictly(document_class: Type[Document], data: Any) -> Document:
     """
-    Read a document refusing keys the contract does not declare, where the document
-    reader offers a strict reading; otherwise read it as every reader does.
+    Read a document refusing keys the contract does not declare.
 
     :param document_class: The class the document is read as.
     :param data: The decoded JSON of the document.
     :return: The document.
     :raises ProtocolError: When the data is no such document.
+    :raises AssertionError: When the class's reader offers no strict reading, so a
+        conformance check could not catch an undeclared key.
     """
     parameters = inspect.signature(document_class.from_json).parameters
-    if "strict" in parameters:
-        return document_class.from_json(data, strict=True)
-    return document_class.from_json(data)
+    if "strict" not in parameters:
+        raise AssertionError(
+            f"{document_class.__name__}.from_json offers no strict reading, so "
+            f"undeclared keys cannot be checked"
+        )
+    return document_class.from_json(data, strict=True)
 
 
 def as_written(value: Any) -> Any:

@@ -129,6 +129,21 @@ BREAKING_CASES = {
         changed(fields={"name": field("int"), "speed": field("float", False)}),
         "type changed from str to int",
     ),
+    "required made optional": (
+        schema(),
+        changed(fields={"name": field(required=False), "speed": field("float", False)}),
+        "required made optional",
+    ),
+    "key renamed with its old key as legacy key": (
+        schema(),
+        changed(
+            fields={
+                "title": field(legacy_keys=["name"]),
+                "speed": field("float", False),
+            }
+        ),
+        "renamed from 'name'",
+    ),
     "optional made required": (
         schema(),
         changed(fields={"name": field(), "speed": field("float")}),
@@ -226,11 +241,6 @@ ADDITIVE_CASES = {
         ),
         "added as optional",
     ),
-    "required made optional": (
-        schema(),
-        changed(fields={"name": field(required=False), "speed": field("float", False)}),
-        "required made optional",
-    ),
     "legacy key added": (
         schema(),
         changed(
@@ -240,16 +250,6 @@ ADDITIVE_CASES = {
             }
         ),
         "legacy key 'label' added",
-    ),
-    "key renamed with its old key as legacy key": (
-        schema(),
-        changed(
-            fields={
-                "title": field(legacy_keys=["name"]),
-                "speed": field("float", False),
-            }
-        ),
-        "renamed from 'name'",
     ),
     "undeclared keys kept": (schema(), changed(extension=True), "keeps undeclared"),
     "format version given a new minor": (
@@ -271,7 +271,7 @@ def test_an_additive_change_is_classified_as_additive(old, new, fragment):
     assert any(fragment in change.describe() for change in changes), changes
 
 
-def test_renaming_a_key_is_not_reported_as_a_removed_member_of_its_key_enumeration():
+def test_renaming_a_key_is_reported_once_as_a_change_of_its_field():
     old = schema()
     old["enumerations"]["sample.RobotKey"] = {"members": ["name", "speed"]}
     new = changed(
@@ -279,7 +279,8 @@ def test_renaming_a_key_is_not_reported_as_a_removed_member_of_its_key_enumerati
     )
     new["enumerations"]["sample.RobotKey"] = {"members": ["speed", "title"]}
     changes = SchemaComparison(old=old, new=new).changes()
-    assert [change.kind for change in changes] == [ChangeKind.ADDITIVE], changes
+    assert [change.kind for change in changes] == [ChangeKind.BREAKING], changes
+    assert "renamed from 'name'" in changes[0].description
 
 
 def test_a_removed_member_of_an_enumeration_a_field_holds_is_breaking():
@@ -305,9 +306,9 @@ def test_a_renamed_key_whose_type_changed_is_still_breaking():
     changes = SchemaComparison(old=schema(), new=new).changes()
     assert [change.kind for change in changes] == [
         ChangeKind.BREAKING,
-        ChangeKind.ADDITIVE,
+        ChangeKind.BREAKING,
     ]
-    assert "type changed" in changes[0].description
+    assert any("type changed" in change.description for change in changes)
 
 
 def test_a_nested_type_change_is_breaking():

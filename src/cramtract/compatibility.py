@@ -265,9 +265,11 @@ class SchemaComparison:
             matched_old.add(previous)
             if previous != key:
                 self.note(
-                    ChangeKind.ADDITIVE,
+                    ChangeKind.BREAKING,
                     field_subject,
-                    f"renamed from {previous!r}, which stays readable as a legacy key",
+                    f"renamed from {previous!r}: new readers still read it as a legacy "
+                    f"key, but writers now write {key!r}, which readers of the old "
+                    f"schema do not know",
                 )
             self.compare_field(field_subject, old[previous], new[key], previous)
         for key in sorted(old.keys() - matched_old):
@@ -318,7 +320,12 @@ class SchemaComparison:
         if not old_required and new_required:
             self.note(ChangeKind.BREAKING, subject, "optional made required")
         if old_required and not new_required:
-            self.note(ChangeKind.ADDITIVE, subject, "required made optional")
+            self.note(
+                ChangeKind.BREAKING,
+                subject,
+                "required made optional: writers may leave it out, which readers of "
+                "the old schema refuse",
+            )
         if (
             FieldSchemaKey.DEFAULT in old
             and FieldSchemaKey.DEFAULT in new
@@ -343,7 +350,8 @@ class SchemaComparison:
         """
         The members of an enumeration of keys, named ``...Key`` and held by no field,
         are the keys of a document; the comparison of the document's fields covers
-        them, including a key renamed with its old key kept as a legacy key.
+        them, including a key renamed with its old key kept as a legacy key, which is
+        reported once, as a change of the field.
 
         :param subject: The enumeration compared.
         :param old: Its old description.

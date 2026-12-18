@@ -24,8 +24,11 @@ say in the pull request which side needs it.
 4. Add an entry to `CHANGELOG.md`.
 
 Prefer an additive change. A new optional key keeps every existing reader working; a
-removed key forces a new major version and an upgrade on both sides. Rename a key by
-keeping the old one as a legacy key of the field. A new enumeration member is additive,
+removed key forces a new major version and an upgrade on both sides. So does renaming a
+key or making a required key optional: writers then write a name, or leave out a key,
+that readers of the older version need. When you rename, keep the old name as a legacy
+key of the field, so the new version still reads the files the old one wrote. A new
+enumeration member is additive,
 but a reader of an older minor version refuses a document that uses it, so writers only
 send it to readers that already depend on the new minor version. A breaking change to a
 document family also gives its format version (such as `CURRENT_VERSION` or

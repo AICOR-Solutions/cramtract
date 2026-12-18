@@ -76,8 +76,10 @@ patch number to it: contract `1.0` is released as `1.0.0` and tagged `v1.0.0`.
 
 - A new **major** version may remove or change things: a removed document, key or
   enumeration member, a changed type, a changed default, a changed JSON form of a value
-  such as a pose, an optional key that became required, or a new major format version
-  of a document family.
+  such as a pose, an optional key that became required, a required key that became
+  optional (writers may then leave it out), a renamed key (writers then write the new
+  name, which older readers do not know), or a new major format version of a document
+  family.
 - A new **minor** version only adds things: a new document, a new optional key, a new
   enumeration member, a new kind of an abstract document, a new minor format version.
 - A patch release leaves `CONTRACT_VERSION` alone and changes no shape (documentation,
